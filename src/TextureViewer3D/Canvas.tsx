@@ -1,12 +1,3 @@
-import {
-  Box,
-  Button,
-  Card,
-  CardBody,
-  Heading,
-  Stack,
-  VStack
-} from "@chakra-ui/react";
 import { memo, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { downloadTexture, getTextureAsDataUrl } from "three-shader-baker";
@@ -14,7 +5,7 @@ import { downloadTexture, getTextureAsDataUrl } from "three-shader-baker";
 export const Canvas = memo(
   ({
     fbo,
-    gl
+    gl,
   }: {
     fbo: THREE.WebGLRenderTarget | THREE.WebGL3DRenderTarget;
     gl: THREE.WebGLRenderer;
@@ -73,37 +64,13 @@ export const Canvas = memo(
     }, [fbo, ctx]);
 
     return (
-      <VStack>
-        <Card borderRadius="lg">
-          <CardBody>
-            <Stack spacing="3">
-              {/* @ts-ignore */}
-              <Heading size="2xl">{fbo?.__texturePreview_name}</Heading>
-
-              <Box w={300} h={300}>
-                <canvas
-                  style={{
-                    width: "100%",
-                    height: "100%"
-                  }}
-                  ref={canvasRef}
-                />
-              </Box>
-            </Stack>
-          </CardBody>
-        </Card>
-        <Button
-          w="full"
-          h="5rem"
-          fontSize="5xl"
-          display="flex"
-          justifyContent="center"
-          alignItems="center"
-          onClick={onDownload}
-        >
-          Download
-        </Button>
-      </VStack>
+      <canvas
+        style={{
+          width: "300px",
+          height: "300px",
+        }}
+        ref={canvasRef}
+      />
     );
   }
 );

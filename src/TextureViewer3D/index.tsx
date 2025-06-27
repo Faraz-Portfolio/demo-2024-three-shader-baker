@@ -1,12 +1,3 @@
-import {
-  Button,
-  ChakraProvider,
-  Heading,
-  HStack,
-  Input,
-  Text,
-  VStack,
-} from "@chakra-ui/react";
 import { Html } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -51,69 +42,85 @@ export function TextureViewer3D({ onRandomize }: { onRandomize: () => void }) {
 
     const root = createRoot(container);
     root.render(
-      <ChakraProvider>
-        <VStack
-          position="absolute"
-          top={0}
-          left="50%"
-          transform="translateX(-50%)"
-          p={4}
-          width="100%"
+      <>
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: "50%",
+            transform: "translateX(-50%)",
+            padding: "1rem",
+            width: "100%",
+            zIndex: 1000,
+            maxWidth: "600px",
+          }}
         >
-          <Heading
-            size="lg"
-            fontFamily="monospace"
-            as="a"
-            color="black"
-            href="https://github.com/FarazzShaikh/three-shader-baker"
-            target="_blank"
-            textDecoration="underline"
-            _hover={{ color: "blue" }}
-          >
-            three-shader-baker
-          </Heading>
-          <Text>
-            A tool to bake Three.js shaders into textures for use in your
-            applications.
-          </Text>
-          <HStack>
-            <Text color="black" whiteSpace="nowrap" fontFamily="monospace">
+          <div>
+            <p
+              style={{
+                fontFamily: "monospace",
+                fontSize: "1.2rem",
+                marginBottom: "0.5rem",
+                color: "black",
+              }}
+            >
               Texture Size:
-            </Text>
-            <Input
-              variant="filled"
+            </p>
+            <input
               type="number"
-              color="black"
-              bgColor="whiteAlpha.400"
-              placeholder="size"
+              style={{
+                width: "100%",
+                padding: "0.5rem",
+                fontSize: "1rem",
+                color: "black",
+                backgroundColor: "white",
+                borderRadius: "4px",
+                border: "none",
+              }}
               ref={inputRef}
               defaultValue={2048}
             />
-          </HStack>
-        </VStack>
-        <VStack
-          position="absolute"
-          bottom={0}
-          left="50%"
-          transform="translateX(-50%)"
-          p={4}
-          width="100%"
-        >
-          {!hidden && (
-            <Text size="xs" padding={2} borderRadius={5} color="white">
-              Bake your Three.js shaders into textures!
-            </Text>
-          )}
+          </div>
 
-          <HStack>
-            <Button onClick={onRandomize}>Randomize 🎲</Button>
-            <Button onClick={onRebake}>Bake! 🍰</Button>
-            <Button onClick={() => setHidden((s) => !s)}>
-              {hidden ? "Show" : "Hide"} UI {hidden ? "😊" : "🙂"}
-            </Button>
-          </HStack>
-        </VStack>
-      </ChakraProvider>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "0.5rem",
+            }}
+          >
+            <button
+              style={{
+                flex: "1",
+                padding: "0.5rem 1rem",
+                fontSize: "1rem",
+                backgroundColor: "white",
+                color: "black",
+                border: "none",
+                borderRadius: "4px",
+              }}
+              onClick={onRandomize}
+            >
+              Randomize 🎲
+            </button>
+            <button
+              onClick={onRebake}
+              style={{
+                flex: "1",
+                marginLeft: "0.5rem",
+                padding: "0.5rem 1rem",
+                fontSize: "1rem",
+                backgroundColor: "white",
+                color: "black",
+                border: "none",
+                borderRadius: "4px",
+              }}
+            >
+              Bake! 🍰
+            </button>
+          </div>
+        </div>
+      </>
     );
 
     parentElement.parentElement.style.display = "flex";
@@ -135,7 +142,7 @@ export function TextureViewer3D({ onRandomize }: { onRandomize: () => void }) {
         scale={hidden ? 0 : 0.05}
         position={[0.5, 1.25, 0.2]}
       >
-        <ChakraProvider>
+        <>
           <Canvas fbo={shirtFbo} gl={gl} />
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -161,7 +168,7 @@ export function TextureViewer3D({ onRandomize }: { onRandomize: () => void }) {
             />
             <circle cx="20" cy="50" r="20" fill="white" />
           </svg>
-        </ChakraProvider>
+        </>
       </Html>
       <Html
         transform
@@ -169,7 +176,7 @@ export function TextureViewer3D({ onRandomize }: { onRandomize: () => void }) {
         scale={hidden ? 0 : 0.05}
         position={[-0.6, 0.5, 0.2]}
       >
-        <ChakraProvider>
+        <>
           <Canvas fbo={skirtFbo} gl={gl} />
 
           <svg
@@ -196,7 +203,7 @@ export function TextureViewer3D({ onRandomize }: { onRandomize: () => void }) {
             />
             <circle cx="180" cy="50" r="20" fill="white" />
           </svg>
-        </ChakraProvider>
+        </>
       </Html>
     </>
   );
